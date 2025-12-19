@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Dashboard</title>
+    <link rel="stylesheet" href="style10.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Task Dashboard</h1>
+            <div class="theme-control">
+                <label for="theme-toggle">Dark Mode</label>
+                <input type="checkbox" id="theme-toggle">
+            </div>
+        </header>
+
+        <div id="error-box" class="error-msg" style="display: none;" aria-live="polite"></div>
+        <div id="status" class="status" aria-live="polite"></div>
+
+        <div class="layout">
+            <div class="left">
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="What would you like to do?">
+                    <button id="addBtn">Add</button>
+                    <button id="fetchBtn" class="secondary-btn">Load Sample Tasks</button>
+                </div>
+
+                <div class="filters">
+                    <button onclick="filterTasks('all')">All</button>
+                    <button onclick="filterTasks('completed')">Completed</button>
+                    <button onclick="filterTasks('pending')">Pending</button>
+                    <button id="toggleTasksBtn" aria-pressed="true">Hide Tasks</button>
+                </div>
+            </div>
+
+            <div class="right">
+                <ul id="taskList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script10.js"></script>
+</body>
+</html>

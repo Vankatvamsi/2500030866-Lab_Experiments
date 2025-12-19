@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Community Center — Event Registration</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+
+        header {
+            margin-bottom: 32px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 24px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .required-note {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 12px;
+        }
+
+        form {
+            display: grid;
+            gap:16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        label.required::after {
+            content: " *";
+            color:  #d9534f;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #333;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #6b7280;
+            box-shadow: 0 0 0 4px rgba(11, 110, 253, 0.1);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #aaa;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sr-checkbox {
+            display: none;
+        }
+
+        .control-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            user-select: none;
+            background: #fff;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+        .control-label:hover {
+            border-color: #0b6efd;
+            background: #f8f9ff;
+        }
+
+        .control-label::before {
+            content: "";
+            width: 20px;
+            height: 20px;
+            border: 2px solid #d0d0d0;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .sr-checkbox:checked + .control-label {
+            border-color: #0b6efd;
+            background: #f0f6ff;
+        }
+
+        .sr-checkbox:checked + .control-label::before {
+            background: #0b6efd;
+            border-color: #0b6efd;
+        }
+
+        .actions {
+            display: flex;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #0b6efd;
+            color: white;
+            box-shadow: 0 4px 12px rgba(11, 110, 253, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(11, 110, 253, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+            border: 1px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #e36464;
+             transform: translateY(-2px);
+             box-shadow: 0 6px 16px rgba(214, 82, 82, 0.4);
+        }
+
+        input:invalid {
+            border-color: #d9534f;
+        }
+    </style>
+</head>
+<body>
+    <main class="card" role="main">
+        <header>
+            <div>
+                <h1>Community Event Registration</h1>
+                <p>Register for upcoming workshops and sessions — fields marked with * are required.</p>
+            </div>
+            <p class="required-note">Questions? Call (555) 123-4567</p>
+        </header>
+
+        <form id="event-form" novalidate>
+            <div class="grid">
+                <div class="form-row">
+                    <label for="fullname" class="required">Full name</label>
+                    <input id="fullname" name="fullname" type="text" placeholder="Jane Doe" required aria-required="true" />
+                    <small class="hint">As you would like it on the badge.</small>
+                </div>
+
+                <div class="form-row">
+                    <label for="email" class="required">Email address</label>
+                    <input id="email" name="email" type="email" placeholder="jane@example.com" required aria-required="true" />
+                    <small class="hint">We will send confirmation and reminders.</small>
+                </div>
+
+                <div class="form-row">
+                    <label for="phone">Phone (optional)</label>
+                    <input id="phone" name="phone" type="tel" placeholder="(555) 123-4567" />
+                </div>
+
+                <div class="form-row">
+                    <label for="eventType" class="required">Event type</label>
+                    <select id="eventType" name="eventType" required>
+                        <option value="">Choose an event...</option>
+                        <option>Community Workshop — Art</option>
+                        <option>Outdoor Wellness Session</option>
+                        <option>Tech & Coding Lab</option>
+                        <option>Volunteer Orientation</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <label class="required">Sessions you'd like to attend</label>
+                <div class="checkbox-group" role="group" aria-label="Sessions">
+                    <input class="sr-checkbox" type="checkbox" id="session1" name="sessions" value="session1" />
+                    <label class="control-label" for="session1">Morning Session — 9:00 AM</label>
+
+                    <input class="sr-checkbox" type="checkbox" id="session2" name="sessions" value="session2" />
+                    <label class="control-label" for="session2">Midday Workshop — 12:00 PM</label>
+
+                    <input class="sr-checkbox" type="checkbox" id="session3" name="sessions" value="session3" />
+                    <label class="control-label" for="session3">Afternoon Lab — 3:00 PM</label>
+
+                    <input class="sr-checkbox" type="checkbox" id="session4" name="sessions" value="session4" />
+                    <label class="control-label" for="session4">Evening Discussion — 6:00 PM</label>
+                </div>
+                <small class="hint">Select one or more sessions. Space is limited.</small>
+            </div>
+
+            <div class="form-row">
+                <label>Dietary preferences</label>
+                <div class="radio-group" role="radiogroup" aria-label="Dietary preferences">
+                    <input class="sr-checkbox" type="radio" id="diet-none" name="diet" value="none" checked />
+                    <label class="control-label" for="diet-none">No preference</label>
+
+                    <input class="sr-checkbox" type="radio" id="diet-veg" name="diet" value="veg" />
+                    <label class="control-label" for="diet-veg">Vegetarian</label>
+
+                    <input class="sr-checkbox" type="radio" id="diet-vegan" name="diet" value="vegan" />
+                    <label class="control-label" for="diet-vegan">Vegan</label>
+
+                    <input class="sr-checkbox" type="radio" id="diet-other" name="diet" value="other" />
+                    <label class="control-label" for="diet-other">Other</label>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <label for="notes">Additional notes</label>
+                <textarea id="notes" name="notes" rows="4" placeholder="Accessibility needs, questions, or anything else you'd like us to know."></textarea>
+            </div>
+
+            <div class="actions">
+                <button type="reset" class="btn-secondary">Reset</button>
+                <button type="submit" class="btn-primary">Submit registration</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

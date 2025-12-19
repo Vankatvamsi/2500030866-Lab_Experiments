@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive product gallary</title>
+    <style>
+       body {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    margin: 0;
+    padding: 15px;
+    background-color: #f0f4f8; /* Soft light blue-gray */
+}
+
+.heading {
+    text-align: center;
+    padding: 15px;
+    background-color: #00b894; /* Vibrant teal */
+    color: white;
+    border-radius: 15px;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.gallary {
+    display: grid;
+    grid-template-columns: repeat(4, 2fr);
+    gap: 20px;
+}
+
+.item {
+    padding: 15px;
+    color: #0984e3; /* Bright blue */
+    background-color: #ffffff; /* Clean white */
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.item:hover {
+    transform: scale(1.05);
+    box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.item img {
+    width: 100%;
+    border-radius: 5px;
+    border: 1px solid #dfe6e9;
+}
+
+.price {
+    font-weight: bolder;
+    color: #d63031; 
+    font-size: 17px;
+}
+
+.description {
+    font-style: italic;
+    color: #636e72; 
+}
+
+@media (max-width: 700px) {
+    .gallary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .gallary {
+        grid-template-columns: 1fr;
+    }
+    .product {
+        padding: 10px;
+    }
+    .product img {
+        width: 90%;
+    }
+}
+footer {
+        background-color: gray;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        font-size: 0.9em;
+    }
+    </style>
+</head>
+<body>
+    <h1 class="heading">Product Gallery</h1>
+    <div class="gallary">
+
+        <div class="item">
+            <a href="https://www.bmw.in/en/all-models/7-series/7-series-sedan/bmw-7-series-sedan.html" target="_blank"><img src="https://hips.hearstapps.com/hmg-prod/images/2024-bmw-i7-m70-136-650b22851401e.jpg?crop=0.628xw:0.529xh;0.319xw,0.394xh&resize=700:*"></a>
+            <h3 class="name">BMW M7 (2025 Edition)</h3>
+            <p class="price">₹1.85 Crore</p>
+            <p class="description"> A high-performance luxury sedan with an M-tuned V8 engine.</p>
+
+        </div>
+
+         <div class="item">
+            <a href="https://www.mercedes-benz.co.in/passengercars/models/suv/maybach-gls/overview.html" target="_blank"><img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/177511/maybach-gls-exterior-left-side-view.jpeg?isig=0&q=80"></a>
+            <h3 class="name">Mercedes-Benz GLS-600</h3>
+            <p class="price">₹3.35 crore</p>
+            <p class="description"> A luxurious full-size SUV designed to deliver a palatial, cloud-like ride with opulent features.</p>
+
+        </div>
+
+         <div class="item">
+            <a href="https://www.ford.com.au/showroom/cars/mustang/gt/" target="_blank"><img src="https://ic4.maxabout.us/tr:w-350/news-images/2019/11/New-Ford-Mustang-India-Launch.png"></a>
+            <h3 class="name">Ford Mustang GT</h3>
+            <p class="price">₹74.61 lakh</p>
+            <p class="description">The Ford Mustang GT in India features a 4951 cc 5.0L V8 engine</p>
+
+        </div>
+
+         <div class="item">
+            <a href="https://www.landrover.in/defender/index.html" target="_blank"><img src="https://wallpapercave.com/wp/wp5470616.jpg"></a>
+            <h3 class="name">Land Rover Defender</h3>
+            <p class="price">₹1.13 crore</p>
+            <p class="description">The Land Rover Defender features a 1997–5000 cc engine, 296–626 bhp, 8-speed automatic transmission</p>
+
+        </div>
+
+         <div class="item">
+            <a href="https://www.pagani.com/press/huayra-codalunga-speedster/" target="_blank"><img src="https://images.classic.com/vehicles/8798cdb91b65c1fde0b21fca7e4d5b59d9558593?ar=16:9&fit=crop&h=338&w=600"></a>
+            <h3 class="name">Pagani Huyara</h3>
+            <p class="price"> ₹23 crore</p>
+            <p class="description">The Pagani Huayra is a mid-engine, rear-wheel-drive hypercar powered by a Mercedes-AMG twin-turbo V12 engine</p>
+
+        </div>
+
+         <div class="item">
+           <a href="https://www.ferrari.com/en-EN/auto/laferrari" target="_blank"><img src="https://di-uploads-pod15.dealerinspire.com/lakeforestsportscars/uploads/2019/06/laferrari-aperta-2.jpg"></a>
+            <h3 class="name">Ferrari Laferrari</h3>
+            <p class="price">₹7 crore</p>
+            <p class="description">The Ferrari LaFerrari features a 6.3L V12 engine producing 800 CV at 9,250 rpm, combined with a 163 CV electric motor</p>
+            </div>
+
+         <div class="item">
+            <a href="https://www.lamborghini.com/en-en/history/aventador-svj#val-ht" target="_blank"><img src="https://cdn.dealeraccelerate.com/bagauction/4/1115/31051/1920x1440/2020-lamborghini-svj-63-coupe"></a>
+            <h3 class="name">Lamborgini Aventador svj 63</h3>
+            <p class="price">₹8.5 crore </p>
+            <p class="description"> The Lamborghini Aventador SVJ 63 is a limited-edition supercar with a 6.5L V12 engine, producing 770 hp, 0–100 km/h in 2.8 seconds, top speed over 350 km/h.</p>
+         </div>
+
+         <div class="item">
+            <a href="https://www.volvocars.com/in/cars/xc90/" target="_blank"><img src="https://images.pexels.com/photos/4259350/pexels-photo-4259350.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"></a>
+            <h3 class="name">Volvo XC90</h3>
+            <p class="price">₹96.97 lakh</p>
+            <p class="description"> The Volvo XC90 is a 7-seater luxury SUV with a 2.0L mild-hybrid petrol engine, 48V technology, 8-speed automatic transmission</p>
+         </div>
+    </div>
+    <br>
+    <footer>&copy; Gallery of Cars. Est.2020</footer>
+</body>
+</html>

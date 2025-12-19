@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Experiment 4 - Themed Layout with SCSS & Custom Properties</title>
+    <link rel="stylesheet" href="theme.css">
+
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>Themed Layout Studio</h1>
+            <p class="small-text">Experience seamless theme switching with SCSS variables and CSS custom properties</p>
+        </div>
+        <div class="theme-switcher">
+            <label for="themeToggle">Dark Mode:</label>
+            <button id="themeToggle" class="theme-toggle"></button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Introduction Section -->
+        <section class="card">
+            <h2>Welcome to Theme Switching Demo</h2>
+            <p>This experiment demonstrates modern CSS techniques for creating themeable interfaces using:</p>
+            <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                <li><strong>SCSS Variables:</strong> For organizing reusable font, spacing, and color definitions</li>
+                <li><strong>CSS Custom Properties:</strong> For runtime theme switching without page reload</li>
+                <li><strong>Nested Rules & Mixins:</strong> For maintainable and DRY stylesheet architecture</li>
+                <li><strong>Responsive Design:</strong> Ensuring consistency across all screen sizes</li>
+            </ul>
+        </section>
+
+        <!-- Features Section -->
+        <section>
+            <h2 style="margin-bottom: 1.5rem;">Key Features</h2>
+            <div class="features">
+                <div class="feature-item">
+                    <h3>🎨 Variables & Mixins</h3>
+                    <p>SCSS provides powerful abstractions for managing styles, making it easy to maintain consistency across the entire application.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🌓 Theme Switching</h3>
+                    <p>CSS custom properties enable dynamic theme switching. Change themes instantly without requiring a page refresh.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>📱 Responsive Layout</h3>
+                    <p>Mobile-first design approach ensures your interface looks great on devices of all sizes while maintaining brand consistency.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demo Section: Color Palette -->
+        <section class="demo-section">
+            <h2>Current Theme Color Palette</h2>
+            <p class="small-text">Click "Dark Mode" above to see colors change in real-time using CSS custom properties</p>
+            <div class="color-palette">
+                <div class="color-box color-primary">Primary</div>
+                <div class="color-box color-secondary">Secondary</div>
+                <div class="color-box color-accent">Accent</div>
+            </div>
+        </section>
+
+        <!-- Typography Section -->
+        <section class="card">
+            <h2>Typography & Spacing</h2>
+            <h3>Heading 3 - Consistent Typography</h3>
+            <p>All typography is defined with SCSS variables for font families, sizes, and line heights. This ensures consistency and makes global updates effortless.</p>
+            <small>Small text for additional information or footnotes</small>
+        </section>
+
+        <!-- Components Section -->
+        <section class="card">
+            <h2>Reusable Components</h2>
+            <p>Below are examples of buttons and spacing utilities that use CSS custom properties:</p>
+            <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+                <button class="button button-primary">Primary Button</button>
+                <button class="button button-secondary">Secondary Button</button>
+                <button class="button button-accent">Accent Button</button>
+            </div>
+        </section>
+
+        <!-- Code Documentation -->
+        <section class="card">
+            <h2>Implementation Details</h2>
+            <h3>How It Works:</h3>
+            <p><strong>1. CSS Custom Properties:</strong> Defined in :root with light theme defaults, and overridden in :root[data-theme="dark"] for dark theme.</p>
+            <p><strong>2. SCSS Structure:</strong> Although compiled to CSS, this follows SCSS best practices with organized sections for variables, typography, spacing, and components.</p>
+            <p><strong>3. Theme Toggle Script:</strong> JavaScript updates the data-theme attribute on the root element, triggering automatic theme switching via CSS custom properties.</p>
+            <p><strong>4. Responsive Design:</strong> Media queries ensure the layout adapts gracefully to different screen sizes while maintaining the theme consistently.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p><strong>Experiment 4:</strong> Themed Layout with SCSS and Custom Properties | Built with CSS variables, SCSS patterns, and responsive design principles</p>
+    </footer>
+
+    <script>
+        // Theme Switching Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+        const savedTheme = localStorage.getItem('theme') || 'light';
+
+        // Set initial theme
+        htmlElement.setAttribute('data-theme', savedTheme);
+        if (savedTheme === 'dark') {
+            themeToggle.classList.add('dark');
+        }
+
+        // Toggle theme on button click
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeToggle.classList.toggle('dark');
+        });
+    </script>
+</body>
+</html>

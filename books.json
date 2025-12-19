@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "genre": "Programming",
+    "year": 2008,
+    "pages": 464,
+    "price": 39.99,
+    "rating": 4.8,
+    "cover": "https://covers.openlibrary.org/b/isbn/0132350882-L.jpg"
+  },
+  {
+    "id": 2,
+    "title": "You Don't Know JS: Scope & Closures",
+    "author": "Kyle Simpson",
+    "genre": "Programming",
+    "year": 2014,
+    "pages": 98,
+    "price": 19.99,
+    "rating": 4.6,
+    "cover": "https://covers.openlibrary.org/b/isbn/1449335586-L.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Eloquent JavaScript",
+    "author": "Marijn Haverbeke",
+    "genre": "Programming",
+    "year": 2018,
+    "pages": 472,
+    "price": 29.99,
+    "rating": 4.5,
+    "cover": "https://covers.openlibrary.org/b/isbn/1593279507-L.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Don't Make Me Think",
+    "author": "Steve Krug",
+    "genre": "Design",
+    "year": 2014,
+    "pages": 216,
+    "price": 24.99,
+    "rating": 4.7,
+    "cover": "https://covers.openlibrary.org/b/isbn/0321965515-L.jpg"
+  },
+  {
+    "id": 5,
+    "title": "The Design of Everyday Things",
+    "author": "Don Norman",
+    "genre": "Design",
+    "year": 2013,
+    "pages": 368,
+    "price": 21.99,
+    "rating": 4.4,
+    "cover": "https://covers.openlibrary.org/b/isbn/0465050654-L.jpg"
+  },
+  {
+    "id": 6,
+    "title": "The Lean Startup",
+    "author": "Eric Ries",
+    "genre": "Business",
+    "year": 2011,
+    "pages": 336,
+    "price": 22.50,
+    "rating": 4.3,
+    "cover": "https://covers.openlibrary.org/b/isbn/0307887898-L.jpg"
+  },
+  {
+    "id": 7,
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert T. Kiyosaki",
+    "genre": "Business",
+    "year": 1997,
+    "pages": 336,
+    "price": 18.99,
+    "rating": 4.2,
+    "cover": "https://covers.openlibrary.org/b/isbn/1612680194-L.jpg"
+  },
+  {
+    "id": 8,
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "genre": "Fiction",
+    "year": 1988,
+    "pages": 208,
+    "price": 14.99,
+    "rating": 4.3,
+    "cover": "https://covers.openlibrary.org/b/isbn/0061122416-L.jpg"
+  },
+  {
+    "id": 9,
+    "title": "Harry Potter and the Sorcerer's Stone",
+    "author": "J. K. Rowling",
+    "genre": "Fiction",
+    "year": 1997,
+    "pages": 320,
+    "price": 19.99,
+    "rating": 4.9,
+    "cover": "https://covers.openlibrary.org/b/isbn/0439708184-L.jpg"
+  },
+  {
+    "id": 10,
+    "title": "The Hobbit",
+    "author": "J. R. R. Tolkien",
+    "genre": "Fiction",
+    "year": 1937,
+    "pages": 310,
+    "price": 17.50,
+    "rating": 4.8,
+    "cover": "https://covers.openlibrary.org/b/isbn/054792822X-L.jpg"
+  },
+  {
+    "id": 11,
+    "title": "Lonely Planet India",
+    "author": "Lonely Planet",
+    "genre": "Travel",
+    "year": 2019,
+    "pages": 1216,
+    "price": 34.99,
+    "rating": 4.4,
+    "cover": "https://i.ebayimg.com/images/g/oAoAAeSwMYBpDzCf/s-l140.webp"
+  },
+  {
+    "id": 12,
+    "title": "Into the Wild",
+    "author": "Jon Krakauer",
+    "genre": "Travel",
+    "year": 1996,
+    "pages": 240,
+    "price": 16.99,
+    "rating": 4.1,
+    "cover": "https://covers.openlibrary.org/b/isbn/0385486804-L.jpg"
+  }
+]

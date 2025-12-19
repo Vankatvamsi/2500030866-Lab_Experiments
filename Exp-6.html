@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Greeting Page</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .message {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            min-height: 60px;
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-text {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .time-indicator {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 4px 8px;
+            background: #667eea;
+            color: white;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Personalized Greeting</h1>
+        
+        <form id="greetingForm">
+            <div class="input-group">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="input-group">
+                <label for="mood">Your Mood:</label>
+                <select id="mood" required>
+                    <option value="">-- Select a mood --</option>
+                    <option value="happy">😊 Happy</option>
+                    <option value="excited">🤩 Excited</option>
+                    <option value="calm">😌 Calm</option>
+                    <option value="tired">😴 Tired</option>
+                    <option value="sad">😢 Sad</option>
+                    <option value="anxious">😰 Anxious</option>
+                </select>
+            </div>
+
+            <button type="submit">Generate Greeting</button>
+        </form>
+
+        <div class="message" id="message">
+            <div class="message-text" id="messageText"></div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('greetingForm');
+        const nameInput = document.getElementById('name');
+        const moodSelect = document.getElementById('mood');
+        const messageDiv = document.getElementById('message');
+        const messageText = document.getElementById('messageText');
+
+        function getTimeOfDay() {
+            const hour = new Date().getHours();
+            if (hour < 12) return 'morning';
+            if (hour < 18) return 'afternoon';
+            return 'evening';
+        }
+
+        function getGreeting(name, mood, timeOfDay) {
+            const greetings = {
+                morning: {
+                    happy: `Good morning, ${name}! ☀️ What a wonderful day to be happy!`,
+                    excited: `Good morning, ${name}! 🌟 Your excitement is contagious!`,
+                    calm: `Good morning, ${name}! 🧘 A peaceful start to your day.`,
+                    tired: `Good morning, ${name}! ☕ How about some coffee?`,
+                    sad: `Good morning, ${name}. 🌤️ Better days are ahead.`,
+                    anxious: `Good morning, ${name}! 💚 Take a deep breath and relax.`
+                },
+                afternoon: {
+                    happy: `Good afternoon, ${name}! 😄 Keep that smile going!`,
+                    excited: `Good afternoon, ${name}! 🎉 Your energy is amazing!`,
+                    calm: `Good afternoon, ${name}! 🌸 Maintain your peaceful vibe.`,
+                    tired: `Good afternoon, ${name}! 💤 Almost to the finish line!`,
+                    sad: `Good afternoon, ${name}. 🌈 Hang in there!`,
+                    anxious: `Good afternoon, ${name}! 🌊 You've got this!`
+                },
+                evening: {
+                    happy: `Good evening, ${name}! 🌙 A beautiful day for you!`,
+                    excited: `Good evening, ${name}! ✨ Bring that energy tomorrow!`,
+                    calm: `Good evening, ${name}! 🌙 Time to wind down.`,
+                    tired: `Good evening, ${name}! 😴 Rest well tonight!`,
+                    sad: `Good evening, ${name}. 💙 Tomorrow's a new beginning.`,
+                    anxious: `Good evening, ${name}! 🌙 Peace awaits you.`
+                }
+            };
+
+            return greetings[timeOfDay][mood];
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = nameInput.value.trim();
+            const mood = moodSelect.value;
+
+            if (!name || !mood) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const timeOfDay = getTimeOfDay();
+            const greeting = getGreeting(name, mood, timeOfDay);
+            const timeLabel = timeOfDay.charAt(0).toUpperCase() + timeOfDay.slice(1);
+
+            messageDiv.classList.remove('show');
+
+            setTimeout(() => {
+                messageText.innerHTML = `${greeting} <span class="time-indicator">${timeLabel}</span>`;
+                messageDiv.classList.add('show');
+            }, 100);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment 9 - Card Dashboard</title>
+  <link rel="stylesheet" href="style9.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">E9</div>
+      <div class="brandText">
+        <h1>Experiment 9</h1>
+        <p class="subtitle">Responsive Card Dashboard</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" id="clearBtn" type="button">Clear filters</button>
+      <button class="btn primary" id="shuffleBtn" type="button">Shuffle</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero glass">
+        <div class="heroText">
+          <h2>Quick access</h2>
+          <p>Search and filter cards. The grid automatically wraps into columns (no vertical single line issue).</p>
+        </div>
+
+        <div class="heroStats">
+          <div class="stat">
+            <div class="statNum" id="countAll">0</div>
+            <div class="statLabel">Total</div>
+          </div>
+          <div class="stat">
+            <div class="statNum" id="countShown">0</div>
+            <div class="statLabel">Shown</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="searchWrap glass">
+          <input id="searchInput" type="search" placeholder="Search title or description..." />
+        </div>
+
+        <div class="chips" id="chips">
+          <!-- JS will fill chips -->
+        </div>
+      </section>
+
+      <section class="cards" id="cards"></section>
+
+      <section class="empty glass" id="empty" hidden>
+        <strong>No results.</strong>
+        Try another keyword or choose a different tag.
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Built with HTML + CSS Grid + JS filtering.</p>
+  </footer>
+
+  <script src="script9.js"></script>
+</body>
+</html>
